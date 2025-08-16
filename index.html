@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Fireops BMPM Urgence13</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🚒 Fireops BMPM Urgence13</h1>
+
+<!-- 🔐 Connexion -->
+<div class="section" id="connexionBloc">
+  <h2>🔐 Connexion</h2>
+  <label>Rôle :
+    <select id="roleSelect" onchange="afficherChampMdp()">
+      <option value="">-- Choisir un rôle --</option>
+      <option value="chef">👑 Chef</option>
+      <option value="admin">🛠 Admin</option>
+      <option value="observateur">👁 Observateur</option>
+    </select>
+  </label>
+
+  <div id="mdpZone" style="display: none;">
+    <label>Mot de passe :
+      <input type="password" id="roleMdp" />
+    </label>
+  </div>
+  <button onclick="validerConnexion()">Entrer</button>
+  <div id="erreurConnexion" style="color: red; margin-top: 8px;"></div>
+</div>
+<!-- 🔄 Bouton Déconnexion -->
+<button id="deconnexionBtn" onclick="deconnecter()" style="display:none;">🚪 Déconnexion</button>
+<p><strong>🗓️ Date :</strong> <input type="date" id="gardeDate" /> &nbsp;
+<strong>⏰ Heure :</strong> <input type="time" id="gardeHeure" /></p>
+<!-- 👥 Effectifs -->
+<div class="section">
+  <h2>👥 Effectifs</h2>
+  <input id="eff-nom" placeholder="Nom" />
+  <select id="eff-grade">
+    </option><option>Mousse<option>MB</option><option>QM2</option><option>QM1</option><option>SM</option><option>MT</option><option>PM</option><option>Maître Principal</option><option>MAJ</option><option>EV2</option><option>EV1</option><option>LV</option></option><option>Capitaine de Corvette</option><option>Capitaine de Vaisseau</option><option>MED-CH</option><option>MED</option><option>INF
+  </select>
+  <button onclick="ajouterEffectif()">Ajouter</button>
+  <div id="effectifsZone"></div>
+</div>
+<!-- 📋 Feuille de Garde -->
+<div class="section">
+  <h2>📋 Feuille de Garde</h2>
+  <button id="pdfBtn" onclick="imprimerFeuille()">🖨️ Exporter PDF</button>
+</div>
+
+<div id="pdfZone">
+  <table id="gardeTable">
+    <thead>
+      <tr>
+        <th>Véhicule</th>
+        <th>Catégorie</th>
+        <th>Postes & Noms</th>
+        <th>🛠</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <button id="ligneBtn" onclick="ajouterLigneGarde()">➕ Ajouter une ligne</button>
+</div>
+<div id="consignesBloc">
+  <h3>📋 Consignes de Garde</h3>
+  <!-- 🔄 Zone texte principale -->
+<textarea id="message" placeholder="Tape ta consigne..."></textarea>
+<button onclick="ajouterConsigne()">Ajouter</button>
+<div id="consignesZone"></div>
+  <!-- 🌦️ Météo + événements -->
+  <div style="margin-top: 10px;">
+    <label>🌦️ Conditions météo :
+      <select id="meteoSelect">
+        <option value="">– Sélectionner –</option>
+        <option>☀️ Canicule</option>
+        <option>🌧️ Pluie soutenue</option>
+        <option>❄️ Neige</option>
+        <option>🌬️ Vent violent</option>
+        <option>⚠️ Vigilance météo</option>
+      </select>
+    </label>
+    <button onclick="ajouterMeteo()">➕ Ajouter</button>
+  </div>
+
+  <div style="margin-top: 10px;">
+    <label>📅 Événement :
+      <input type="date" id="eventDate" />
+      <input type="text" id="eventText" placeholder="Description de l’événement" />
+    </label>
+    <button onclick="ajouterEvenement()">➕ Ajouter</button>
+  </div>
+  <div style="margin-top: 10px;">
+    <button onclick="sauverConsignes()">💾 Enregistrer</button>
+  </div>
+
+
+<!-- 🚗 Véhicules et statuts -->
+<div class="section">
+  <h2>🚗 Véhicules + Statuts</h2>
+
+  <select id="caserneSelect">
+    <option value="Louvain">🚒Louvain</option>
+    <option value="Saint Antoine">🚨Saint Antoine</option>
+    <option value="Pointe Rouge">🏝️ Pointe Rouge</option>
+     </select>
+
+  <input id="vehiculeInput" placeholder="Nom du véhicule" />
+  <select id="vehiculeCat">
+<option>🧗 GRIMP</option><option>🧠Commandement</option><option>🌊Aqua</option>
+    <option>🚗Secours routier</option><option>🛠️Divers</option><option>🚘Véhicule léger</option>
+    <option>🚑Secours à personne</option><option>🔥Incendie</option><option>🌲Feu de forêt</option>
+    <option>🧪Risque Chimique</option><option>🤖appui robotisé<option>☢️risque technologique</option><option>🩺SSA
+ </select>
+
+  <button id="vehAddBtn" onclick="ajouterVehicule()">Ajouter</button>
+
+  <div id="vehiculesList"></div>
+</div>
+
+ <script src="script.js"></script>
+</body>
+</html>
